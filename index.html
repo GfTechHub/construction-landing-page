@@ -1,307 +1,369 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bootstrap 5 Simple Admin Dashboard</title>
-    <link rel="stylesheet" href="res/bootstrap@5.2.0.min.css">
-    <link rel="stylesheet" href="res/chartist.min.css">
-    <style>
-        .sidebar {
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            z-index: 100;
-            padding: 90px 0 0;
-            box-shadow: inset -1px 0 0 rgba(0, 0, 0, .1);
-            z-index: 99;
-        }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlas Builders — Construction & Contracting</title>
 
-        @media (max-width: 767.98px) {
-            .sidebar {
-                top: 11.5rem;
-                padding: 0;
-            }
-        }
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-        .navbar {
-            box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .1);
-        }
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-        @media (min-width: 767.98px) {
-            .navbar {
-                top: 0;
-                position: sticky;
-                z-index: 999;
-            }
-        }
-
-        .sidebar .nav-link {
-            color: #333;
-        }
-
-        .sidebar .nav-link.active {
-            color: #0d6efd;
-        }
-    </style>
+  <style>
+    :root{
+      --brand:#0d6efd;
+      --accent:#ff7a00;
+      --dark:#0b1320;
+    }
+    body {font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+    .hero {
+      background: linear-gradient(0deg, rgba(11,19,32,0.55), rgba(11,19,32,0.55)), url('https://images.unsplash.com/photo-1505842465776-3b7f1a4f2a1b?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b2a7b1b2b7f8b5d2c0b6b2f6a0c2f9f') center/cover no-repeat;
+      color: #fff;
+      min-height: 70vh;
+      display:flex;
+      align-items:center;
+    }
+    .service-icon {font-size:2.2rem;color:var(--brand)}
+    .project-card {overflow:hidden;border-radius:8px}
+    .project-image {height:220px;object-fit:cover;width:100%}
+    .team-photo {width:120px;height:120px;object-fit:cover;border-radius:50%}
+    .badge-soft {background: rgba(13,110,253,0.08); color: var(--brand); padding:.25rem .5rem;border-radius:.5rem;font-weight:600}
+    footer {background:#081028;color:#cbd5e1;padding:40px 0}
+    .brand {color:var(--brand);font-weight:700}
+    @media (max-width:767px){ .hero {min-height:55vh} .project-image{height:160px} }
+  </style>
 </head>
 <body>
-    <nav class="navbar navbar-light bg-light p-3">
-        <div class="d-flex col-12 col-md-3 col-lg-2 mb-2 mb-lg-0 flex-wrap flex-md-nowrap justify-content-between">
-            <a class="navbar-brand" href="#">
-                Simple Dashboard Ezekiel
-            </a>
-            <button class="navbar-toggler d-md-none collapsed mb-3" type="button" data-toggle="collapse" data-target="#sidebar" aria-controls="sidebar" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-        </div>
-        <div class="col-12 col-md-4 col-lg-2">
-            <input class="form-control form-control-dark" type="text" placeholder="Search" aria-label="Search">
-        </div>
-        <div class="col-12 col-md-5 col-lg-8 d-flex align-items-center justify-content-md-end mt-3 mt-md-0">
-            <div class="mr-3 mt-1">
-                <a class="github-button" href="https://github.com/themesberg/simple-bootstrap-5-dashboard" data-color-scheme="no-preference: dark; light: light; dark: light;" data-icon="octicon-star" data-size="large" data-show-count="true" aria-label="Star /themesberg/simple-bootstrap-5-dashboard">Star</a>
-            </div>
-            <div class="dropdown">
-                <button class="btn btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton" data-toggle="dropdown" aria-expanded="false">
-                  Hello, John Doe
-                </button>
-                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton">
-                  <li><a class="dropdown-item" href="#">Settings</a></li>
-                  <li><a class="dropdown-item" href="#">Messages</a></li>
-                  <li><a class="dropdown-item" href="#">Sign out</a></li>
-                </ul>
-              </div>
-        </div>
-    </nav>
-    <div class="container-fluid">
-        <div class="row">
-            <nav id="sidebar" class="col-md-3 col-lg-2 d-md-block bg-light sidebar collapse">
-                <div class="position-sticky">
-                    <ul class="nav flex-column">
-                        <li class="nav-item">
-                          <a class="nav-link active" aria-current="page" href="#">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-home"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
-                            <span class="ml-2">Dashboard</span>
-                          </a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link" href="#">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-file"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"></path><polyline points="13 2 13 9 20 9"></polyline></svg>
-                            <span class="ml-2">Orders</span>
-                          </a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link" href="#">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-shopping-cart"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                            <span class="ml-2">Products</span>
-                          </a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link" href="#">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-users"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
-                            <span class="ml-2">Customers</span>
-                          </a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link" href="#">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-bar-chart-2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-                            <span class="ml-2">Reports</span>
-                          </a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link" href="#">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-layers"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                            <span class="ml-2">Integrations</span>
-                          </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="btn btn-sm btn-secondary ml-3 mt-2" href="https://themesberg.com/blog/bootstrap/simple-bootstrap-5-dashboard-tutorial">
-                                <svg width="1em" height="1em" viewBox="0 0 16 16" class="bi bi-book" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" d="M1 2.828v9.923c.918-.35 2.107-.692 3.287-.81 1.094-.111 2.278-.039 3.213.492V2.687c-.654-.689-1.782-.886-3.112-.752-1.234.124-2.503.523-3.388.893zm7.5-.141v9.746c.935-.53 2.12-.603 3.213-.493 1.18.12 2.37.461 3.287.811V2.828c-.885-.37-2.154-.769-3.388-.893-1.33-.134-2.458.063-3.112.752zM8 1.783C7.015.936 5.587.81 4.287.94c-1.514.153-3.042.672-3.994 1.105A.5.5 0 0 0 0 2.5v11a.5.5 0 0 0 .707.455c.882-.4 2.303-.881 3.68-1.02 1.409-.142 2.59.087 3.223.877a.5.5 0 0 0 .78 0c.633-.79 1.814-1.019 3.222-.877 1.378.139 2.8.62 3.681 1.02A.5.5 0 0 0 16 13.5v-11a.5.5 0 0 0-.293-.455c-.952-.433-2.48-.952-3.994-1.105C10.413.809 8.985.936 8 1.783z"/>
-                                </svg>
-                                <span class="ml-2">Read tutorial</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="btn btn-sm btn-warning ml-3 mt-2" href="https://themesberg.com/product/admin-dashboard/volt-bootstrap-5-dashboard">
-                                ⚡︎ Volt Dashboard
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="btn btn-sm btn-primary ml-3 mt-2" href="https://themesberg.com">
-                                By Themesberg ❤️
-                            </a>
-                        </li>
-                      </ul>
-                </div>
-            </nav>
-            <main class="col-md-9 ml-sm-auto col-lg-10 px-md-4 py-4">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb">
-                        <li class="breadcrumb-item"><a href="#">Home</a></li>
-                        <li class="breadcrumb-item active" aria-current="page">Overview</li>
-                    </ol>
-                </nav>
-                <h1 class="h2">Dashboard</h1>
-                <p>This is the homepage of a simple admin interface which is part of a tutorial written on Themesberg</p>
-                <div class="row my-4">
-                    <div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0">
-                        <div class="card">
-                            <h5 class="card-header">Customers</h5>
-                            <div class="card-body">
-                              <h5 class="card-title">345k</h5>
-                              <p class="card-text">Feb 1 - Apr 1, United States</p>
-                              <p class="card-text text-success">18.2% increase since last month</p>
-                            </div>
-                          </div>
-                    </div>
-                    <div class="col-12 col-md-6 mb-4 mb-lg-0 col-lg-3">
-                        <div class="card">
-                            <h5 class="card-header">Revenue</h5>
-                            <div class="card-body">
-                              <h5 class="card-title">$2.4k</h5>
-                              <p class="card-text">Feb 1 - Apr 1, United States</p>
-                              <p class="card-text text-success">4.6% increase since last month</p>
-                            </div>
-                          </div>
-                    </div>
-                    <div class="col-12 col-md-6 mb-4 mb-lg-0 col-lg-3">
-                        <div class="card">
-                            <h5 class="card-header">Purchases</h5>
-                            <div class="card-body">
-                              <h5 class="card-title">43</h5>
-                              <p class="card-text">Feb 1 - Apr 1, United States</p>
-                              <p class="card-text text-danger">2.6% decrease since last month</p>
-                            </div>
-                          </div>
-                    </div>
-                    <div class="col-12 col-md-6 mb-4 mb-lg-0 col-lg-3">
-                        <div class="card">
-                            <h5 class="card-header">Traffic</h5>
-                            <div class="card-body">
-                              <h5 class="card-title">64k</h5>
-                              <p class="card-text">Feb 1 - Apr 1, United States</p>
-                              <p class="card-text text-success">2.5% increase since last month</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-12 col-xl-8 mb-4 mb-lg-0">
-                        <div class="card">
-                            <h5 class="card-header">Latest transactions</h5>
-                            <div class="card-body">
-                                <div class="table-responsive">
-                                    <table class="table">
-                                        <thead>
-                                          <tr>
-                                            <th scope="col">Order</th>
-                                            <th scope="col">Product</th>
-                                            <th scope="col">Customer</th>
-                                            <th scope="col">Total</th>
-                                            <th scope="col">Date</th>
-                                            <th scope="col"></th>
-                                          </tr>
-                                        </thead>
-                                        <tbody>
-                                          <tr>
-                                            <th scope="row">17371705</th>
-                                            <td>Volt Premium Bootstrap 5 Dashboard</td>
-                                            <td>johndoe@gmail.com</td>
-                                            <td>€61.11</td>
-                                            <td>Aug 31 2020</td>
-                                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
-                                          </tr>
-                                          <tr>
-                                            <th scope="row">17370540</th>
-                                            <td>Pixel Pro Premium Bootstrap UI Kit</td>
-                                            <td>jacob.monroe@company.com</td>
-                                            <td>$153.11</td>
-                                            <td>Aug 28 2020</td>
-                                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
-                                          </tr>
-                                          <tr>
-                                            <th scope="row">17371705</th>
-                                            <td>Volt Premium Bootstrap 5 Dashboard</td>
-                                            <td>johndoe@gmail.com</td>
-                                            <td>€61.11</td>
-                                            <td>Aug 31 2020</td>
-                                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
-                                          </tr>
-                                          <tr>
-                                            <th scope="row">17370540</th>
-                                            <td>Pixel Pro Premium Bootstrap UI Kit</td>
-                                            <td>jacob.monroe@company.com</td>
-                                            <td>$153.11</td>
-                                            <td>Aug 28 2020</td>
-                                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
-                                          </tr>
-                                          <tr>
-                                            <th scope="row">17371705</th>
-                                            <td>Volt Premium Bootstrap 5 Dashboard</td>
-                                            <td>johndoe@gmail.com</td>
-                                            <td>€61.11</td>
-                                            <td>Aug 31 2020</td>
-                                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
-                                          </tr>
-                                          <tr>
-                                            <th scope="row">17370540</th>
-                                            <td>Pixel Pro Premium Bootstrap UI Kit</td>
-                                            <td>jacob.monroe@company.com</td>
-                                            <td>$153.11</td>
-                                            <td>Aug 28 2020</td>
-                                            <td><a href="#" class="btn btn-sm btn-primary">View</a></td>
-                                          </tr>
-                                        </tbody>
-                                      </table>
-                                </div>
-                                <a href="#" class="btn btn-block btn-light">View all</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-12 col-xl-4">
-                        <div class="card">
-                            <h5 class="card-header">Traffic last 6 months</h5>
-                            <div class="card-body">
-                                <div id="traffic-chart"></div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <footer class="pt-5 d-flex justify-content-between">
-                    <span>Copyright © 2019-2020 <a href="https://themesberg.com">Themesberg</a></span>
-                    <ul class="nav m-0">
-                        <li class="nav-item">
-                          <a class="nav-link text-secondary" aria-current="page" href="#">Privacy Policy</a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link text-secondary" href="#">Terms and conditions</a>
-                        </li>
-                        <li class="nav-item">
-                          <a class="nav-link text-secondary" href="#">Contact</a>
-                        </li>
-                      </ul>
-                </footer>
-            </main>
-        </div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <span class="badge-soft">AB</span>
+      <span class="ms-1 brand">Atlas Builders</span>
+    </a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+        <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-2" href="#contact">Get a Quote</a></li>
+      </ul>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
-    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.0.0-alpha1/js/bootstrap.min.js" integrity="sha384-oesi62hOLfzrys4LxRF63OJCXdXDipiYWBnvTl9Y9/TRlw5xlKIEHpNyvvDShgf/" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/chartist.js/latest/chartist.min.js"></script>
-    <!-- Github buttons -->
-    <script async defer src="https://buttons.github.io/buttons.js"></script>
-    <script>
-        new Chartist.Line('#traffic-chart', {
-            labels: ['January', 'Februrary', 'March', 'April', 'May', 'June'],
-            series: [
-                [23000, 25000, 19000, 34000, 56000, 64000]
-            ]
-            }, {
-            low: 0,
-            showArea: true
-        });
-    </script>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-7 text-white">
+        <h1 class="display-5 fw-bold">Building tomorrow, restoring trust.</h1>
+        <p class="lead mb-4">Commercial & residential construction — project management, design-build, and renovation services with safety-first delivery.</p>
+        <div class="d-flex gap-2">
+          <a href="#contact" class="btn btn-primary btn-lg">Request a Quote</a>
+          <a href="#projects" class="btn btn-outline-light btn-lg">View Projects</a>
+        </div>
+        <div class="mt-4 d-flex gap-3">
+          <div><i class="fa-solid fa-phone"></i> <small class="d-block">+234 800 555 0123</small></div>
+          <div><i class="fa-solid fa-location-dot"></i> <small class="d-block">Lagos, Nigeria</small></div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-block text-end">
+        <img src="https://images.unsplash.com/photo-1529429617124-6c9a5a2a5a1e?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=da5a3a1b0a2f6b6c4de2c8b0c2b9f8e1" alt="construction" class="img-fluid rounded">
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- SERVICES -->
+<section id="services" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Services</h2>
+      <p class="text-muted">Turnkey solutions from concept to completion.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+          <div class="service-icon mb-3"><i class="fa-solid fa-building"></i></div>
+          <h5>Commercial Construction</h5>
+          <p class="text-muted">Modern retail, office and mixed-use developments delivered on time and on budget.</p>
+          <a href="#contact" class="stretched-link text-decoration-none">Get started →</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+          <div class="service-icon mb-3"><i class="fa-solid fa-house"></i></div>
+          <h5>Residential & Renovation</h5>
+          <p class="text-muted">High-quality residential builds and transformative renovations with careful finishings.</p>
+          <a href="#contact" class="stretched-link text-decoration-none">Request a quote →</a>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card h-100 border-0 shadow-sm p-4">
+          <div class="service-icon mb-3"><i class="fa-solid fa-person-digging"></i></div>
+          <h5>Project Management</h5>
+          <p class="text-muted">End-to-end project management including procurement, scheduling, and quality control.</p>
+          <a href="#contact" class="stretched-link text-decoration-none">Learn more →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2>Recent Projects</h2>
+      <p class="text-muted">Selected works — commercial, residential and infrastructure.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Project Card (repeated) -->
+      <div class="col-md-4">
+        <div class="project-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1500336624523-d727130c3328?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7b6c1d7f1c6b0a2f4d" class="project-image" alt="project 1">
+          <div class="p-3 bg-white">
+            <h5 class="mb-1">Azure Towers</h5>
+            <small class="text-muted">Commercial — Lagos</small>
+            <p class="mt-2 small text-muted">A 12-storey office development with LEED-inspired finishes.</p>
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Azure Towers" data-img="https://images.unsplash.com/photo-1500336624523-d727130c3328?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7b6c1d7f1c6b0a2f4d" data-desc="Completed: 2024 — Full MEP and fit-out works">View project</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="project-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f3f1c4a3a2b6c4d5e6f7" class="project-image" alt="project 2">
+          <div class="p-3 bg-white">
+            <h5 class="mb-1">Harbor Residences</h5>
+            <small class="text-muted">Residential — Lekki</small>
+            <p class="mt-2 small text-muted">Luxury residential complex with landscaped courtyards and smart systems.</p>
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Harbor Residences" data-img="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f3f1c4a3a2b6c4d5e6f7" data-desc="Completed: 2023 — Interior & external landscaping">View project</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="project-card shadow-sm">
+          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=fb3a2d0f9a6d6b2c5e4a" class="project-image" alt="project 3">
+          <div class="p-3 bg-white">
+            <h5 class="mb-1">Greenway Bridge</h5>
+            <small class="text-muted">Infrastructure — Ikoyi</small>
+            <p class="mt-2 small text-muted">Upgraded public bridge and pedestrian access improvements.</p>
+            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Greenway Bridge" data-img="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=fb3a2d0f9a6d6b2c5e4a" data-desc="Completed: 2022 — Structural rehabilitation and finish works">View project</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT MODAL -->
+<div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-body p-0">
+        <div class="row g-0">
+          <div class="col-lg-6">
+            <img src="" id="projectModalImg" alt="project" class="img-fluid h-100 w-100" style="object-fit:cover">
+          </div>
+          <div class="col-lg-6 p-4">
+            <h3 id="projectModalTitle">Project Title</h3>
+            <p id="projectModalDesc" class="text-muted">Project description</p>
+            <ul class="list-unstyled">
+              <li><strong>Client:</strong> Confidential</li>
+              <li><strong>Year:</strong> 2024</li>
+              <li><strong>Scope:</strong> Design, Build, MEP, Finishes</li>
+            </ul>
+            <div class="mt-3">
+              <a href="#contact" class="btn btn-primary">Request Similar Project</a>
+              <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>  
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="py-5">
+  <div class="container">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <h2>About Atlas Builders</h2>
+        <p class="text-muted">Atlas Builders is a full-service contractor focused on delivering quality construction projects with emphasis on safety, schedule, and cost control. Our multi-disciplinary teams bring decades of combined experience across commercial, residential and infrastructure projects.</p>
+        <ul class="text-muted">
+          <li>✅ Licensed & Insured</li>
+          <li>✅ Safety-first culture</li>
+          <li>✅ Transparent pricing & reporting</li>
+          <li>✅ Client-focused project delivery</li>
+        </ul>
+      </div>
+      <div class="col-lg-6 text-center">
+        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=d3a9b8d8b2f0d6a4c5b1" alt="team" class="img-fluid rounded shadow-sm">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-5 bg-dark text-white">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">What Clients Say</h2>
+      <p class="text-muted">Trusted by clients across major projects — testimonials and references available on request.</p>
+    </div>
+
+    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active text-center">
+          <blockquote class="blockquote">
+            <p class="mb-3">“Atlas Builders completed our office fit-out on schedule and with excellent quality — great communication throughout.”</p>
+            <footer class="blockquote-footer text-white-50">Paul Ade, CEO — TechWorks</footer>
+          </blockquote>
+        </div>
+        <div class="carousel-item text-center">
+          <blockquote class="blockquote">
+            <p class="mb-3">“Professional team, strong safety practices and excellent value.”</p>
+            <footer class="blockquote-footer text-white-50">Mrs. Bello — Harbor Residences</footer>
+          </blockquote>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="py-5">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2>Meet Our Team</h2>
+      <p class="text-muted">Experienced professionals you can trust.</p>
+    </div>
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-3 text-center">
+        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="team" class="team-photo mb-3 shadow-sm">
+        <h6 class="mb-0">Engr. Musa Aden</h6>
+        <small class="text-muted">Project Director</small>
+      </div>
+      <div class="col-md-3 text-center">
+        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="team" class="team-photo mb-3 shadow-sm">
+        <h6 class="mb-0">Mrs. Chika Obi</h6>
+        <small class="text-muted">Operations Manager</small>
+      </div>
+      <div class="col-md-3 text-center">
+        <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="team" class="team-photo mb-3 shadow-sm">
+        <h6 class="mb-0">Mr. John E.</h6>
+        <small class="text-muted">Head Estimation</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="py-5 bg-light">
+  <div class="container">
+    <div class="text-center mb-4">
+      <h2>Get a Free Estimate</h2>
+      <p class="text-muted">Tell us about your project and we'll contact you within 1 business day.</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <form id="contactForm" class="p-4 bg-white rounded shadow-sm">
+          <div class="mb-3">
+            <input class="form-control" placeholder="Full name" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control" placeholder="Email address" required>
+          </div>
+          <div class="mb-3">
+            <input class="form-control" placeholder="Phone number" required>
+          </div>
+          <div class="mb-3">
+            <select class="form-select" required>
+              <option value="">Project type</option>
+              <option>Residential</option>
+              <option>Commercial</option>
+              <option>Renovation</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <textarea class="form-control" rows="4" placeholder="Short project description"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Send Request</button>
+        </form>
+      </div>
+      <div class="col-lg-6">
+        <div class="p-4 bg-white rounded shadow-sm">
+          <h5>Contact Details</h5>
+          <p class="text-muted mb-1"><i class="fa-solid fa-phone me-2"></i>+234 800 555 0123</p>
+          <p class="text-muted mb-1"><i class="fa-solid fa-envelope me-2"></i>hello@atlasbuilders.com</p>
+          <p class="text-muted"><i class="fa-solid fa-map-marker-alt me-2"></i>12 Harbor Road, Lagos</p>
+          <hr>
+          <h6>Office Hours</h6>
+          <p class="text-muted mb-0">Mon — Fri: 8:00 — 17:00</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6">
+        <p class="mb-0">&copy; <strong>Atlas Builders</strong> — Trusted construction since 2010.</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <a class="text-muted me-3" href="#"><i class="fa-brands fa-facebook-f"></i></a>
+        <a class="text-muted me-3" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a class="text-muted" href="#"><i class="fa-brands fa-instagram"></i></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  // Project modal - load data from button
+  const projectModal = document.getElementById('projectModal');
+  projectModal.addEventListener('show.bs.modal', event => {
+    const button = event.relatedTarget;
+    const title = button.getAttribute('data-title');
+    const img = button.getAttribute('data-img');
+    const desc = button.getAttribute('data-desc');
+    document.getElementById('projectModalTitle').textContent = title;
+    document.getElementById('projectModalImg').src = img;
+    document.getElementById('projectModalDesc').textContent = desc;
+  });
+
+  // Simple demo submit behavior
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Thanks! Your request has been received. We will contact you shortly.');
+    this.reset();
+  });
+</script>
+
 </body>
 </html>

@@ -222,3 +222,31 @@ footer{ background:transparent; color:var(--muted) }
 #contactForm button {
   font-weight: 600;
 }
+
+/* Footer */
+.footer {
+  background: linear-gradient(to right, #212529, #343a40);
+}
+.footer h5, .footer h6 {
+  color: #f8f9fa;
+}
+.footer-links li {
+  margin-bottom: 8px;
+}
+.footer-links a {
+  color: #adb5bd;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+.footer-links a:hover {
+  color: #ffc107;
+}
+.social-icon {
+  font-size: 1.3rem;
+  color: #adb5bd;
+  transition: all 0.3s ease;
+}
+.social-icon:hover {
+  color: #ffc107;
+  transform: translateY(-3px);
+}

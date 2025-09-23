@@ -42,61 +42,38 @@
     </div>
   </nav>
 
-  <!-- HERO -->
-  <header class="hero">
-    <div class="container">
-      <div class="row align-items-center">
-        <!-- Copy -->
-        <div class="col-lg-6">
-          <div class="hero-content">
-            <h1 class="display-5 fw-bold">Building tomorrow with precision & trust</h1>
-            <p class="lead text-muted">Design-build, commercial & residential construction with modern project management and safety-first delivery.</p>
-            <div class="d-flex gap-2">
-              <a href="#contact" class="btn btn-primary btn-lg">Request a Quote</a>
-              <a href="#projects" class="btn btn-outline-primary btn-lg">View Projects</a>
-            </div>
-            <ul class="hero-stats list-unstyled mt-4">
-              <li><strong>Since:</strong> 2010</li>
-              <li><strong>Location:</strong> Lagos, Nigeria</li>
-              <li><strong>Contact:</strong> +234 800 555 0123</li>
-            </ul>
+<!-- HERO (Three.js version) -->
+<header class="hero">
+  <div class="container">
+    <div class="row align-items-center">
+      <!-- Copy -->
+      <div class="col-lg-6">
+        <div class="hero-content">
+          <h1 class="display-5 fw-bold">Building tomorrow with precision & trust</h1>
+          <p class="lead text-muted">Design-build, commercial & residential construction with modern project management and safety-first delivery.</p>
+          <div class="d-flex gap-2">
+            <a href="#contact" class="btn btn-primary btn-lg">Request a Quote</a>
+            <a href="#projects" class="btn btn-outline-primary btn-lg">View Projects</a>
           </div>
+          <ul class="hero-stats list-unstyled mt-4">
+            <li><strong>Since:</strong> 2010</li>
+            <li><strong>Location:</strong> Lagos, Nigeria</li>
+            <li><strong>Contact:</strong> +234 800 555 0123</li>
+          </ul>
         </div>
-
-        <!-- 3D scene (CSS-based) -->
-        <div class="col-lg-6 d-none d-lg-block">
-          <div class="scene-wrap" id="sceneWrap" aria-hidden="false" role="img" aria-label="3D style construction illustration">
-            <div class="scene" id="scene">
-              <!-- Towers -->
-              <div class="tower tower-1" data-offset="-20">
-                <div class="tower-top"></div>
-                <div class="tower-body"></div>
-              </div>
-
-              <div class="tower tower-2" data-offset="0">
-                <div class="tower-top"></div>
-                <div class="tower-body"></div>
-              </div>
-
-              <div class="tower tower-3" data-offset="28">
-                <div class="tower-top"></div>
-                <div class="tower-body"></div>
-              </div>
-
-              <!-- Crane silhouette (decorative) -->
-              <div class="crane">
-                <div class="crane-arm"></div>
-                <div class="crane-hook"></div>
-              </div>
-
-              <!-- ground & subtle grid -->
-              <div class="ground-grid"></div>
-            </div>
-          </div>
+      </div>
+      
+      <!-- Three.js canvas (desktop only, gracefully hides on small screens) -->
+      <div class="col-lg-6 d-none d-lg-block">
+        <div class="three-hero-wrap">
+          <canvas id="threeHeroCanvas" aria-hidden="true"></canvas>
+          <!-- visually-hidden fallback caption for screen readers -->
+          <span class="visually-hidden">3D illustration: stylized low-poly buildings and crane</span>
         </div>
       </div>
     </div>
-  </header>
+  </div>
+</header>
 
   <!-- SERVICES -->
   <section id="services" class="py-5">

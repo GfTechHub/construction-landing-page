@@ -146,3 +146,17 @@ footer{ background:transparent; color:var(--muted) }
   .service-card, .project-card { transition:none !important; }
   .scene{ transition:none !important; }
 }
+
+/* Three.js hero canvas wrapper */
+.three-hero-wrap { width:100%; height:360px; display:block; position:relative; }
+#threeHeroCanvas { width:100%; height:100%; display:block; border-radius:10px; box-shadow: 0 18px 50px rgba(8,16,40,0.06); }
+
+/* Hide canvas on smaller screens (keep lightweight) */
+@media (max-width:991px) {
+  .three-hero-wrap { display:none; }
+}
+
+/* Respect reduced-motion: stop animations in WebGL too (we check in JS) */
+@media (prefers-reduced-motion: reduce) {
+  #threeHeroCanvas { opacity:1; transition:none; }
+}

@@ -177,3 +177,26 @@ footer{ background:transparent; color:var(--muted) }
 .project-card:hover .project-img {
   transform: scale(1.08);
 }
+
+/* About section image */
+#about img {
+  transition: transform 0.4s ease;
+}
+#about img:hover {
+  transform: scale(1.05);
+}
+
+/* Team cards */
+.team-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 1rem;
+}
+.team-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px rgba(0,0,0,0.12);
+}
+.team-img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+}

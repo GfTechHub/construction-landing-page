@@ -3,367 +3,266 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Atlas Builders — Construction & Contracting</title>
+  <title>Atlas Builders — 3D Construction Landing</title>
+  <meta name="description" content="Atlas Builders — modern construction, design-build and renovation. Interactive 3D-style landing page." />
+  <meta name="theme-color" content="#0d6efd" />
 
-  <!-- Bootstrap 5 CSS -->
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- Font Awesome -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
-  <style>
-    :root{
-      --brand:#0d6efd;
-      --accent:#ff7a00;
-      --dark:#0b1320;
-    }
-    body {font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;}
-    .hero {
-      background: linear-gradient(0deg, rgba(11,19,32,0.55), rgba(11,19,32,0.55)), url('https://images.unsplash.com/photo-1505842465776-3b7f1a4f2a1b?q=80&w=1800&auto=format&fit=crop&ixlib=rb-4.0.3&s=8b2a7b1b2b7f8b5d2c0b6b2f6a0c2f9f') center/cover no-repeat;
-      color: #fff;
-      min-height: 70vh;
-      display:flex;
-      align-items:center;
-    }
-    .service-icon {font-size:2.2rem;color:var(--brand)}
-    .project-card {overflow:hidden;border-radius:8px}
-    .project-image {height:220px;object-fit:cover;width:100%}
-    .team-photo {width:120px;height:120px;object-fit:cover;border-radius:50%}
-    .badge-soft {background: rgba(13,110,253,0.08); color: var(--brand); padding:.25rem .5rem;border-radius:.5rem;font-weight:600}
-    footer {background:#081028;color:#cbd5e1;padding:40px 0}
-    .brand {color:var(--brand);font-weight:700}
-    @media (max-width:767px){ .hero {min-height:55vh} .project-image{height:160px} }
-  </style>
+  <!-- Project stylesheet -->
+  <link rel="stylesheet" href="assets/css/styles.css">
 </head>
 <body>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="brand-badge" aria-hidden="true">AB</span>
+        <span class="brand-title">Atlas Builders</span>
+      </a>
 
-<!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
-  <div class="container">
-    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
-      <span class="badge-soft">AB</span>
-      <span class="ms-1 brand">Atlas Builders</span>
-    </a>
-    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
-        <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
-        <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
-        <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-        <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
-        <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-2" href="#contact">Get a Quote</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-<!-- HERO -->
-<header class="hero">
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-7 text-white">
-        <h1 class="display-5 fw-bold">Building tomorrow, restoring trust.</h1>
-        <p class="lead mb-4">Commercial & residential construction — project management, design-build, and renovation services with safety-first delivery.</p>
-        <div class="d-flex gap-2">
-          <a href="#contact" class="btn btn-primary btn-lg">Request a Quote</a>
-          <a href="#projects" class="btn btn-outline-light btn-lg">View Projects</a>
-        </div>
-        <div class="mt-4 d-flex gap-3">
-          <div><i class="fa-solid fa-phone"></i> <small class="d-block">+234 800 555 0123</small></div>
-          <div><i class="fa-solid fa-location-dot"></i> <small class="d-block">Lagos, Nigeria</small></div>
-        </div>
-      </div>
-      <div class="col-lg-5 d-none d-lg-block text-end">
-        <img src="https://images.unsplash.com/photo-1529429617124-6c9a5a2a5a1e?q=80&w=700&auto=format&fit=crop&ixlib=rb-4.0.3&s=da5a3a1b0a2f6b6c4de2c8b0c2b9f8e1" alt="construction" class="img-fluid rounded">
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-2"><a class="btn btn-primary text-white" href="#contact">Get a Quote</a></li>
+        </ul>
       </div>
     </div>
-  </div>
-</header>
+  </nav>
 
-<!-- SERVICES -->
-<section id="services" class="py-5">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2 class="fw-bold">Our Services</h2>
-      <p class="text-muted">Turnkey solutions from concept to completion.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm p-4">
-          <div class="service-icon mb-3"><i class="fa-solid fa-building"></i></div>
-          <h5>Commercial Construction</h5>
-          <p class="text-muted">Modern retail, office and mixed-use developments delivered on time and on budget.</p>
-          <a href="#contact" class="stretched-link text-decoration-none">Get started →</a>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm p-4">
-          <div class="service-icon mb-3"><i class="fa-solid fa-house"></i></div>
-          <h5>Residential & Renovation</h5>
-          <p class="text-muted">High-quality residential builds and transformative renovations with careful finishings.</p>
-          <a href="#contact" class="stretched-link text-decoration-none">Request a quote →</a>
-        </div>
-      </div>
-      <div class="col-md-4">
-        <div class="card h-100 border-0 shadow-sm p-4">
-          <div class="service-icon mb-3"><i class="fa-solid fa-person-digging"></i></div>
-          <h5>Project Management</h5>
-          <p class="text-muted">End-to-end project management including procurement, scheduling, and quality control.</p>
-          <a href="#contact" class="stretched-link text-decoration-none">Learn more →</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="py-5 bg-light">
-  <div class="container">
-    <div class="text-center mb-5">
-      <h2>Recent Projects</h2>
-      <p class="text-muted">Selected works — commercial, residential and infrastructure.</p>
-    </div>
-
-    <div class="row g-4">
-      <!-- Project Card (repeated) -->
-      <div class="col-md-4">
-        <div class="project-card shadow-sm">
-          <img src="https://images.unsplash.com/photo-1500336624523-d727130c3328?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7b6c1d7f1c6b0a2f4d" class="project-image" alt="project 1">
-          <div class="p-3 bg-white">
-            <h5 class="mb-1">Azure Towers</h5>
-            <small class="text-muted">Commercial — Lagos</small>
-            <p class="mt-2 small text-muted">A 12-storey office development with LEED-inspired finishes.</p>
-            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Azure Towers" data-img="https://images.unsplash.com/photo-1500336624523-d727130c3328?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7b6c1d7f1c6b0a2f4d" data-desc="Completed: 2024 — Full MEP and fit-out works">View project</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="project-card shadow-sm">
-          <img src="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f3f1c4a3a2b6c4d5e6f7" class="project-image" alt="project 2">
-          <div class="p-3 bg-white">
-            <h5 class="mb-1">Harbor Residences</h5>
-            <small class="text-muted">Residential — Lekki</small>
-            <p class="mt-2 small text-muted">Luxury residential complex with landscaped courtyards and smart systems.</p>
-            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Harbor Residences" data-img="https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f3f1c4a3a2b6c4d5e6f7" data-desc="Completed: 2023 — Interior & external landscaping">View project</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-md-4">
-        <div class="project-card shadow-sm">
-          <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=fb3a2d0f9a6d6b2c5e4a" class="project-image" alt="project 3">
-          <div class="p-3 bg-white">
-            <h5 class="mb-1">Greenway Bridge</h5>
-            <small class="text-muted">Infrastructure — Ikoyi</small>
-            <p class="mt-2 small text-muted">Upgraded public bridge and pedestrian access improvements.</p>
-            <button class="btn btn-sm btn-outline-primary" data-bs-toggle="modal" data-bs-target="#projectModal" data-title="Greenway Bridge" data-img="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=fb3a2d0f9a6d6b2c5e4a" data-desc="Completed: 2022 — Structural rehabilitation and finish works">View project</button>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- PROJECT MODAL -->
-<div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-body p-0">
-        <div class="row g-0">
-          <div class="col-lg-6">
-            <img src="" id="projectModalImg" alt="project" class="img-fluid h-100 w-100" style="object-fit:cover">
-          </div>
-          <div class="col-lg-6 p-4">
-            <h3 id="projectModalTitle">Project Title</h3>
-            <p id="projectModalDesc" class="text-muted">Project description</p>
-            <ul class="list-unstyled">
-              <li><strong>Client:</strong> Confidential</li>
-              <li><strong>Year:</strong> 2024</li>
-              <li><strong>Scope:</strong> Design, Build, MEP, Finishes</li>
+  <!-- HERO -->
+  <header class="hero">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Copy -->
+        <div class="col-lg-6">
+          <div class="hero-content">
+            <h1 class="display-5 fw-bold">Building tomorrow with precision & trust</h1>
+            <p class="lead text-muted">Design-build, commercial & residential construction with modern project management and safety-first delivery.</p>
+            <div class="d-flex gap-2">
+              <a href="#contact" class="btn btn-primary btn-lg">Request a Quote</a>
+              <a href="#projects" class="btn btn-outline-primary btn-lg">View Projects</a>
+            </div>
+            <ul class="hero-stats list-unstyled mt-4">
+              <li><strong>Since:</strong> 2010</li>
+              <li><strong>Location:</strong> Lagos, Nigeria</li>
+              <li><strong>Contact:</strong> +234 800 555 0123</li>
             </ul>
-            <div class="mt-3">
-              <a href="#contact" class="btn btn-primary">Request Similar Project</a>
-              <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+
+        <!-- 3D scene (CSS-based) -->
+        <div class="col-lg-6 d-none d-lg-block">
+          <div class="scene-wrap" id="sceneWrap" aria-hidden="false" role="img" aria-label="3D style construction illustration">
+            <div class="scene" id="scene">
+              <!-- Towers -->
+              <div class="tower tower-1" data-offset="-20">
+                <div class="tower-top"></div>
+                <div class="tower-body"></div>
+              </div>
+
+              <div class="tower tower-2" data-offset="0">
+                <div class="tower-top"></div>
+                <div class="tower-body"></div>
+              </div>
+
+              <div class="tower tower-3" data-offset="28">
+                <div class="tower-top"></div>
+                <div class="tower-body"></div>
+              </div>
+
+              <!-- Crane silhouette (decorative) -->
+              <div class="crane">
+                <div class="crane-arm"></div>
+                <div class="crane-hook"></div>
+              </div>
+
+              <!-- ground & subtle grid -->
+              <div class="ground-grid"></div>
             </div>
           </div>
         </div>
       </div>
     </div>
-  </div>  
-</div>
+  </header>
 
-<!-- ABOUT -->
-<section id="about" class="py-5">
-  <div class="container">
-    <div class="row align-items-center g-4">
-      <div class="col-lg-6">
-        <h2>About Atlas Builders</h2>
-        <p class="text-muted">Atlas Builders is a full-service contractor focused on delivering quality construction projects with emphasis on safety, schedule, and cost control. Our multi-disciplinary teams bring decades of combined experience across commercial, residential and infrastructure projects.</p>
-        <ul class="text-muted">
-          <li>✅ Licensed & Insured</li>
-          <li>✅ Safety-first culture</li>
-          <li>✅ Transparent pricing & reporting</li>
-          <li>✅ Client-focused project delivery</li>
-        </ul>
+  <!-- SERVICES -->
+  <section id="services" class="py-5">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Our Services</h2>
+        <p class="text-muted">Turnkey solutions from concept to completion.</p>
       </div>
-      <div class="col-lg-6 text-center">
-        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=d3a9b8d8b2f0d6a4c5b1" alt="team" class="img-fluid rounded shadow-sm">
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- TESTIMONIALS -->
-<section id="testimonials" class="py-5 bg-dark text-white">
-  <div class="container">
-    <div class="text-center mb-4">
-      <h2 class="fw-bold">What Clients Say</h2>
-      <p class="text-muted">Trusted by clients across major projects — testimonials and references available on request.</p>
-    </div>
-
-    <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner">
-        <div class="carousel-item active text-center">
-          <blockquote class="blockquote">
-            <p class="mb-3">“Atlas Builders completed our office fit-out on schedule and with excellent quality — great communication throughout.”</p>
-            <footer class="blockquote-footer text-white-50">Paul Ade, CEO — TechWorks</footer>
-          </blockquote>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm service-card">
+            <div class="service-icon">🏗️</div>
+            <h5>Commercial Construction</h5>
+            <p class="text-muted small">Offices, retail, mixed-use developments.</p>
+            <a class="stretched-link" href="#contact" aria-label="Get started with commercial construction">Get started →</a>
+          </div>
         </div>
-        <div class="carousel-item text-center">
-          <blockquote class="blockquote">
-            <p class="mb-3">“Professional team, strong safety practices and excellent value.”</p>
-            <footer class="blockquote-footer text-white-50">Mrs. Bello — Harbor Residences</footer>
-          </blockquote>
+
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm service-card">
+            <div class="service-icon">🏡</div>
+            <h5>Residential & Renovation</h5>
+            <p class="text-muted small">High-quality homes and transformative renovations.</p>
+            <a class="stretched-link" href="#contact" aria-label="Request a residential quote">Request a quote →</a>
+          </div>
         </div>
-      </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-      </button>
-    </div>
-  </div>
-</section>
 
-<!-- TEAM -->
-<section class="py-5">
-  <div class="container">
-    <div class="text-center mb-4">
-      <h2>Meet Our Team</h2>
-      <p class="text-muted">Experienced professionals you can trust.</p>
-    </div>
-    <div class="row g-4 justify-content-center">
-      <div class="col-md-3 text-center">
-        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="team" class="team-photo mb-3 shadow-sm">
-        <h6 class="mb-0">Engr. Musa Aden</h6>
-        <small class="text-muted">Project Director</small>
-      </div>
-      <div class="col-md-3 text-center">
-        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="team" class="team-photo mb-3 shadow-sm">
-        <h6 class="mb-0">Mrs. Chika Obi</h6>
-        <small class="text-muted">Operations Manager</small>
-      </div>
-      <div class="col-md-3 text-center">
-        <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="team" class="team-photo mb-3 shadow-sm">
-        <h6 class="mb-0">Mr. John E.</h6>
-        <small class="text-muted">Head Estimation</small>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="py-5 bg-light">
-  <div class="container">
-    <div class="text-center mb-4">
-      <h2>Get a Free Estimate</h2>
-      <p class="text-muted">Tell us about your project and we'll contact you within 1 business day.</p>
-    </div>
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <form id="contactForm" class="p-4 bg-white rounded shadow-sm">
-          <div class="mb-3">
-            <input class="form-control" placeholder="Full name" required>
+        <div class="col-md-4">
+          <div class="card p-4 shadow-sm service-card">
+            <div class="service-icon">🛠️</div>
+            <h5>Project Management</h5>
+            <p class="text-muted small">Procurement, scheduling and quality control.</p>
+            <a class="stretched-link" href="#contact" aria-label="Learn about project management">Learn more →</a>
           </div>
-          <div class="mb-3">
-            <input type="email" class="form-control" placeholder="Email address" required>
-          </div>
-          <div class="mb-3">
-            <input class="form-control" placeholder="Phone number" required>
-          </div>
-          <div class="mb-3">
-            <select class="form-select" required>
-              <option value="">Project type</option>
-              <option>Residential</option>
-              <option>Commercial</option>
-              <option>Renovation</option>
-            </select>
-          </div>
-          <div class="mb-3">
-            <textarea class="form-control" rows="4" placeholder="Short project description"></textarea>
-          </div>
-          <button type="submit" class="btn btn-primary">Send Request</button>
-        </form>
-      </div>
-      <div class="col-lg-6">
-        <div class="p-4 bg-white rounded shadow-sm">
-          <h5>Contact Details</h5>
-          <p class="text-muted mb-1"><i class="fa-solid fa-phone me-2"></i>+234 800 555 0123</p>
-          <p class="text-muted mb-1"><i class="fa-solid fa-envelope me-2"></i>hello@atlasbuilders.com</p>
-          <p class="text-muted"><i class="fa-solid fa-map-marker-alt me-2"></i>12 Harbor Road, Lagos</p>
-          <hr>
-          <h6>Office Hours</h6>
-          <p class="text-muted mb-0">Mon — Fri: 8:00 — 17:00</p>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="container">
-    <div class="row align-items-center">
-      <div class="col-md-6">
-        <p class="mb-0">&copy; <strong>Atlas Builders</strong> — Trusted construction since 2010.</p>
+  <!-- PROJECTS (placeholder to expand later) -->
+  <section id="projects" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Featured Projects</h2>
+        <p class="text-muted">Selected works — case studies coming soon.</p>
       </div>
-      <div class="col-md-6 text-md-end">
-        <a class="text-muted me-3" href="#"><i class="fa-brands fa-facebook-f"></i></a>
-        <a class="text-muted me-3" href="#"><i class="fa-brands fa-linkedin-in"></i></a>
-        <a class="text-muted" href="#"><i class="fa-brands fa-instagram"></i></a>
+
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="project-card p-3 shadow-sm">
+            <div class="project-thumb" style="background-image:url('https://images.unsplash.com/photo-1500336624523-d727130c3328?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7b6c1d7f1c6b0a2f4d');" role="img" aria-label="Azure Towers project"></div>
+            <h5 class="mt-3 mb-1">Azure Towers</h5>
+            <small class="text-muted">Commercial — Lagos</small>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="project-card p-3 shadow-sm">
+            <div class="project-thumb" style="background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f3f1c4a3a2b6c4d5e6f7');" role="img" aria-label="Harbor Residences project"></div>
+            <h5 class="mt-3 mb-1">Harbor Residences</h5>
+            <small class="text-muted">Residential — Lekki</small>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="project-card p-3 shadow-sm">
+            <div class="project-thumb" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=fb3a2d0f9a6d6b2c5e4a');" role="img" aria-label="Greenway Bridge project"></div>
+            <h5 class="mt-3 mb-1">Greenway Bridge</h5>
+            <small class="text-muted">Infrastructure — Ikoyi</small>
+          </div>
+        </div>
       </div>
     </div>
-  </div>
-</footer>
+  </section>
 
-<!-- Bootstrap 5 JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- ABOUT -->
+  <section id="about" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="fw-bold">About Atlas Builders</h2>
+          <p class="text-muted">We are a full-service contractor delivering projects with emphasis on safety, schedule and cost control. Our teams have decades of combined experience.</p>
+          <ul class="text-muted">
+            <li>✅ Licensed & insured</li>
+            <li>✅ Safety-first culture</li>
+            <li>✅ Transparent reporting</li>
+          </ul>
+        </div>
+        <div class="col-lg-6 text-center">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=d3a9b8d8b2f0d6a4c5b1" alt="Team" class="img-fluid rounded shadow-sm" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </section>
 
-<script>
-  // Project modal - load data from button
-  const projectModal = document.getElementById('projectModal');
-  projectModal.addEventListener('show.bs.modal', event => {
-    const button = event.relatedTarget;
-    const title = button.getAttribute('data-title');
-    const img = button.getAttribute('data-img');
-    const desc = button.getAttribute('data-desc');
-    document.getElementById('projectModalTitle').textContent = title;
-    document.getElementById('projectModalImg').src = img;
-    document.getElementById('projectModalDesc').textContent = desc;
-  });
+  <!-- CONTACT -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="fw-bold">Get a Free Estimate</h2>
+        <p class="text-muted">Tell us about your project and we'll get back within 1 business day.</p>
+      </div>
 
-  // Simple demo submit behavior
-  document.getElementById('contactForm').addEventListener('submit', function(e){
-    e.preventDefault();
-    alert('Thanks! Your request has been received. We will contact you shortly.');
-    this.reset();
-  });
-</script>
+      <div class="row g-4">
+        <div class="col-lg-6">
+          <form id="contactForm" class="bg-white p-4 rounded shadow-sm" aria-label="Contact form">
+            <div class="mb-3">
+              <label class="visually-hidden" for="name">Full name</label>
+              <input id="name" name="name" class="form-control" placeholder="Full name" required>
+            </div>
+            <div class="mb-3">
+              <label class="visually-hidden" for="email">Email</label>
+              <input id="email" type="email" name="email" class="form-control" placeholder="Email address" required>
+            </div>
+            <div class="mb-3">
+              <label class="visually-hidden" for="phone">Phone</label>
+              <input id="phone" name="phone" class="form-control" placeholder="Phone number">
+            </div>
+            <div class="mb-3">
+              <select name="projectType" class="form-select" aria-label="Project type">
+                <option value="">Project type</option>
+                <option>Residential</option>
+                <option>Commercial</option>
+                <option>Renovation</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <textarea name="message" rows="4" class="form-control" placeholder="Short project description"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Request</button>
+          </form>
+        </div>
 
+        <div class="col-lg-6">
+          <div class="bg-white p-4 rounded shadow-sm">
+            <h5>Contact Details</h5>
+            <p class="text-muted mb-1">+234 800 555 0123</p>
+            <p class="text-muted mb-1">hello@atlasbuilders.com</p>
+            <p class="text-muted">12 Harbor Road, Lagos</p>
+            <hr>
+            <h6>Office Hours</h6>
+            <p class="text-muted mb-0">Mon — Fri: 8:00 — 17:00</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="py-4">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>&copy; <strong>Atlas Builders</strong> — Trusted construction since 2010.</div>
+      <div>
+        <a href="#" class="me-3">Facebook</a>
+        <a href="#" class="me-3">LinkedIn</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scene & main scripts -->
+  <script src="assets/js/scene.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
 </body>
 </html>

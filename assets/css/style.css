@@ -160,3 +160,20 @@ footer{ background:transparent; color:var(--muted) }
 @media (prefers-reduced-motion: reduce) {
   #threeHeroCanvas { opacity:1; transition:none; }
 }
+
+/* Project image cards */
+.project-card {
+  overflow: hidden;
+  border-radius: 0.5rem;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 30px rgba(0,0,0,0.12);
+}
+.project-img {
+  transition: transform 0.4s ease;
+}
+.project-card:hover .project-img {
+  transform: scale(1.08);
+}

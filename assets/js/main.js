@@ -52,3 +52,9 @@ document.addEventListener('DOMContentLoaded', function() {
     });
   }
 });
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert("✅ Thank you! We’ll get back to you soon.");
+  e.target.reset();
+});

@@ -200,3 +200,25 @@ footer{ background:transparent; color:var(--muted) }
   height: 160px;
   object-fit: cover;
 }
+
+/* Clients logos */
+.client-logo {
+  max-height: 60px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.7;
+  transition: all 0.3s ease;
+}
+.client-logo:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Contact form */
+#contactForm .form-control, #contactForm textarea {
+  border-radius: .5rem;
+}
+#contactForm button {
+  font-weight: 600;
+}

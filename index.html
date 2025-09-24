@@ -42,27 +42,24 @@
     </div>
   </nav>
 
-<!-- HERO (Three.js version) -->
-<header class="hero">
-  <div class="container">
-    <div class="row align-items-center">
-      <!-- Copy -->
-      <div class="col-lg-6">
-        <div class="hero-content">
-          <h1 class="display-5 fw-bold">Building tomorrow with precision & trust</h1>
-          <p class="lead text-muted">Design-build, commercial & residential construction with modern project management and safety-first delivery.</p>
-          <div class="d-flex gap-2">
-            <a href="#contact" class="btn btn-primary btn-lg">Request a Quote</a>
-            <a href="#projects" class="btn btn-outline-primary btn-lg">View Projects</a>
-          </div>
-          <ul class="hero-stats list-unstyled mt-4">
-            <li><strong>Since:</strong> 2010</li>
-            <li><strong>Location:</strong> Lagos, Nigeria</li>
-            <li><strong>Contact:</strong> +234 800 555 0123</li>
-          </ul>
-        </div>
-      </div>
-      
+<!-- Hero -->
+<div id="hero" class="vh-100 d-flex align-items-center justify-content-center text-center text-white">
+  <div class="hero-overlay"></div>
+  <div class="hero-content position-relative">
+    <h1 class="display-3 fw-bold mb-3 animate__animated animate__fadeInDown">
+      Building the Future
+    </h1>
+    <p class="lead animate__animated animate__fadeInUp">
+      With innovation, integrity, and excellence.
+    </p>
+  </div>
+  <style>
+    #hero {
+      background: url("assets/images/hero-bg.jpg") center/cover no-repeat;
+      position: relative;
+    }
+  </style>
+</div>
       <!-- Three.js canvas (desktop only, gracefully hides on small screens) -->
       <div class="col-lg-6 d-none d-lg-block">
         <div class="three-hero-wrap">
@@ -75,245 +72,274 @@
   </div>
 </header>
 
-<!-- PROJECTS SECTION -->
+<!-- PROJECTS -->
 <section id="projects" class="py-5 bg-light">
   <div class="container">
     <div class="text-center mb-5">
       <h2 class="fw-bold">Our Projects</h2>
-      <p class="text-muted">A glimpse of our recent construction and architectural works</p>
+      <p class="text-muted">A showcase of our latest work</p>
     </div>
     <div class="row g-4">
-      <!-- Project item -->
-      <div class="col-md-6 col-lg-4">
-        <div class="project-card">
-          <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=600&auto=format&fit=crop" 
-               alt="High-rise construction" 
-               class="img-fluid rounded shadow-sm project-img" loading="lazy">
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="project-card">
-          <img src="https://images.unsplash.com/photo-1581091012184-5c1af9f8bfa3?w=600&auto=format&fit=crop" 
-               alt="Workers on site" 
-               class="img-fluid rounded shadow-sm project-img" loading="lazy">
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="project-card">
-          <img src="https://images.unsplash.com/photo-1503389152951-9f343605f61e?w=600&auto=format&fit=crop" 
-               alt="Modern building design" 
-               class="img-fluid rounded shadow-sm project-img" loading="lazy">
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="project-card">
-          <img src="https://images.unsplash.com/photo-1529429617124-95b109e86bb8?w=600&auto=format&fit=crop" 
-               alt="Bridge construction" 
-               class="img-fluid rounded shadow-sm project-img" loading="lazy">
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="project-card">
-          <img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?w=600&auto=format&fit=crop" 
-               alt="Residential site" 
-               class="img-fluid rounded shadow-sm project-img" loading="lazy">
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-4">
-        <div class="project-card">
-          <img src="https://images.unsplash.com/photo-1505691723518-36a5ac3be353?w=600&auto=format&fit=crop" 
-               alt="Road and highway works" 
-               class="img-fluid rounded shadow-sm project-img" loading="lazy">
-        </div>
-      </div>
+      
+      <!-- Project 1 -->
+      <div class="project-card shadow-sm">
+  <img src="assets/images/project1.jpg" alt="Project 1" class="project-img img-fluid rounded">
+  <div class="project-overlay">
+    <h5>Luxury Apartments</h5>
+    <small>Residential Construction</small>
+  </div>
+</div>
+      
+      <!-- Project 2 -->
+        <div class="project-card shadow-sm">
+  <img src="assets/images/project2.jpg" alt="Project 1" class="project-img img-fluid rounded">
+  <div class="project-overlay">
+    <h5>Corporate Office</h5>
+    <small>Commercial Construction</small>
+  </div>
+</div>
+      <!-- Project 3 -->
+      <div class="project-card shadow-sm">
+  <img src="assets/images/project3.jpg" alt="Project 1" class="project-img img-fluid rounded">
+  <div class="project-overlay">
+    <h5>Bridge Project</h5>
+    <small>Infrastructure</small>
+  </div>
+</div>
+      
     </div>
   </div>
 </section>
 
 
-  <!-- SERVICES -->
-  <section id="services" class="py-5">
-    <div class="container">
-      <div class="text-center mb-4">
-        <h2 class="fw-bold">Our Services</h2>
-        <p class="text-muted">Turnkey solutions from concept to completion.</p>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="card p-4 shadow-sm service-card">
-            <div class="service-icon">🏗️</div>
-            <h5>Commercial Construction</h5>
-            <p class="text-muted small">Offices, retail, mixed-use developments.</p>
-            <a class="stretched-link" href="#contact" aria-label="Get started with commercial construction">Get started →</a>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="card p-4 shadow-sm service-card">
-            <div class="service-icon">🏡</div>
-            <h5>Residential & Renovation</h5>
-            <p class="text-muted small">High-quality homes and transformative renovations.</p>
-            <a class="stretched-link" href="#contact" aria-label="Request a residential quote">Request a quote →</a>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="card p-4 shadow-sm service-card">
-            <div class="service-icon">🛠️</div>
-            <h5>Project Management</h5>
-            <p class="text-muted small">Procurement, scheduling and quality control.</p>
-            <a class="stretched-link" href="#contact" aria-label="Learn about project management">Learn more →</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PROJECTS (placeholder to expand later) -->
-  <section id="projects" class="py-5 bg-light">
-    <div class="container">
-      <div class="text-center mb-4">
-        <h2 class="fw-bold">Featured Projects</h2>
-        <p class="text-muted">Selected works — case studies coming soon.</p>
-      </div>
-
-      <div class="row g-4">
-        <div class="col-md-4">
-          <div class="project-card p-3 shadow-sm">
-            <div class="project-thumb" style="background-image:url('https://images.unsplash.com/photo-1500336624523-d727130c3328?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=3b7b6c1d7f1c6b0a2f4d');" role="img" aria-label="Azure Towers project"></div>
-            <h5 class="mt-3 mb-1">Azure Towers</h5>
-            <small class="text-muted">Commercial — Lagos</small>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="project-card p-3 shadow-sm">
-            <div class="project-thumb" style="background-image:url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=8f3f1c4a3a2b6c4d5e6f7');" role="img" aria-label="Harbor Residences project"></div>
-            <h5 class="mt-3 mb-1">Harbor Residences</h5>
-            <small class="text-muted">Residential — Lekki</small>
-          </div>
-        </div>
-
-        <div class="col-md-4">
-          <div class="project-card p-3 shadow-sm">
-            <div class="project-thumb" style="background-image:url('https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=fb3a2d0f9a6d6b2c5e4a');" role="img" aria-label="Greenway Bridge project"></div>
-            <h5 class="mt-3 mb-1">Greenway Bridge</h5>
-            <small class="text-muted">Infrastructure — Ikoyi</small>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-  
-  <!-- ABOUT US -->
-<section id="about" class="py-5">
+<!-- Services Section -->
+<section id="services" class="py-5 bg-light">
   <div class="container">
-    <div class="row align-items-center">
-      <div class="col-lg-6 mb-4 mb-lg-0">
-        <img src="https://images.unsplash.com/photo-1581091215367-59ab6d92c25c?w=800&auto=format&fit=crop"
-             alt="Construction workers on site"
-             class="img-fluid rounded shadow">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Our Services</h2>
+      <p class="text-muted">We provide professional construction services tailored to your needs.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Service 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow service-card">
+          <img src="assets/images/service1.jpg" class="card-img-top img-fluid" alt="Service 1">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Building Construction</h5>
+            <p class="card-text">High-quality construction for residential, commercial, and industrial projects.</p>
+          </div>
+        </div>
       </div>
-      <div class="col-lg-6">
-        <h2 class="fw-bold">About Us</h2>
-        <p class="text-muted">
-          We are a leading construction company committed to excellence in every project we deliver. 
-          From residential housing to large-scale infrastructure, our team of engineers, architects, 
-          and builders ensure quality, safety, and innovation at every step.
-        </p>
-        <p class="text-muted">
-          With over 15 years of experience, we have earned the trust of clients across Nigeria and beyond, 
-          transforming visions into reality with precision and dedication.
-        </p>
-        <a href="#contact" class="btn btn-primary btn-lg mt-2">Get in Touch</a>
+
+      <!-- Service 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow service-card">
+          <img src="assets/images/service2.jpg" class="card-img-top img-fluid" alt="Service 2">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Renovation & Remodeling</h5>
+            <p class="card-text">Transform your space with our expert renovation and remodeling services.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Service 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow service-card">
+          <img src="assets/images/service3.jpg" class="card-img-top img-fluid" alt="Service 3">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Project Management</h5>
+            <p class="card-text">End-to-end project management to deliver on time and within budget.</p>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- TEAM -->
+<!-- Custom CSS for hover animation -->
+<style>
+  .service-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .card-img-top {
+    height: 220px;
+    object-fit: cover; /* Ensures images don’t stretch */
+  }
+</style>
+
+<!-- Featured Projects Section -->
+<section id="projects" class="py-5">
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Featured Projects</h2>
+      <p class="text-muted">A showcase of our recent construction works and achievements.</p>
+    </div>
+
+    <div class="row g-4">
+      <!-- Project 1 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow project-card">
+          <img src="assets/images/feature1.jpg" class="card-img-top img-fluid" alt="Project 1">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Luxury Villa</h5>
+            <p class="card-text">A modern luxury villa built with world-class architecture and design.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow project-card">
+          <img src="assets/images/feature2.jpg" class="card-img-top img-fluid" alt="Project 2">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Office Complex</h5>
+            <p class="card-text">A multi-story commercial building designed for productivity and comfort.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Project 3 -->
+      <div class="col-md-4">
+        <div class="card h-100 shadow project-card">
+          <img src="assets/images/feature3.jpg" class="card-img-top img-fluid" alt="Project 3">
+          <div class="card-body text-center">
+            <h5 class="card-title fw-bold">Renovation Project</h5>
+            <p class="card-text">Complete home renovation with modern touches and efficient planning.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Custom CSS for hover effect -->
+<style>
+  .project-card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+  }
+  .project-card img {
+    height: 230px;
+    object-fit: cover; /* Prevents image distortion */
+  }
+</style>
+  
+
+<!-- Team Section -->
 <section id="team" class="py-5 bg-light">
   <div class="container">
     <div class="text-center mb-5">
       <h2 class="fw-bold">Meet Our Team</h2>
-      <p class="text-muted">The professionals behind our success</p>
+      <p class="text-muted">Our dedicated professionals bringing your vision to life.</p>
     </div>
+
     <div class="row g-4">
-      <!-- Team member -->
-      <div class="col-md-6 col-lg-3">
-        <div class="team-card text-center">
-          <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6?w=400&auto=format&fit=crop"
-               alt="CEO" class="img-fluid rounded-circle mb-3 shadow-sm team-img">
-          <h5 class="mb-0">Engr. John Doe</h5>
-          <small class="text-muted">Chief Executive Officer</small>
+      <!-- Team Member 1 -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow team-card text-center p-3">
+          <img src="assets/images/team1.jpg" class="rounded-circle mx-auto d-block team-img" alt="Team Member 1">
+          <h5 class="mt-3 fw-bold">John Doe</h5>
+          <p class="text-muted">Project Manager</p>
         </div>
       </div>
 
-      <div class="col-md-6 col-lg-3">
-        <div class="team-card text-center">
-          <img src="https://images.unsplash.com/photo-1544725176-7c40e5a2c9f9?w=400&auto=format&fit=crop"
-               alt="Project Manager" class="img-fluid rounded-circle mb-3 shadow-sm team-img">
-          <h5 class="mb-0">Jane Smith</h5>
-          <small class="text-muted">Project Manager</small>
+      <!-- Team Member 2 -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow team-card text-center p-3">
+          <img src="assets/images/team2.jpg" class="rounded-circle mx-auto d-block team-img" alt="Team Member 2">
+          <h5 class="mt-3 fw-bold">Sarah Smith</h5>
+          <p class="text-muted">Lead Architect</p>
         </div>
       </div>
 
-      <div class="col-md-6 col-lg-3">
-        <div class="team-card text-center">
-          <img src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&auto=format&fit=crop"
-               alt="Lead Architect" class="img-fluid rounded-circle mb-3 shadow-sm team-img">
-          <h5 class="mb-0">Michael Johnson</h5>
-          <small class="text-muted">Lead Architect</small>
-        </div>
-      </div>
-
-      <div class="col-md-6 col-lg-3">
-        <div class="team-card text-center">
-          <img src="https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=400&auto=format&fit=crop"
-               alt="Site Engineer" class="img-fluid rounded-circle mb-3 shadow-sm team-img">
-          <h5 class="mb-0">Sarah Lee</h5>
-          <small class="text-muted">Site Engineer</small>
+      <!-- Team Member 3 -->
+      <div class="col-md-4">
+        <div class="card border-0 shadow team-card text-center p-3">
+          <img src="assets/images/team3.jpg" class="rounded-circle mx-auto d-block team-img" alt="Team Member 3">
+          <h5 class="mt-3 fw-bold">Michael Lee</h5>
+          <p class="text-muted">Construction Engineer</p>
         </div>
       </div>
     </div>
   </div>
 </section>
-<!-- CLIENTS / PARTNERS -->
-<section id="clients" class="py-5 bg-white">
-  <div class="container text-center">
-    <h2 class="fw-bold mb-4">Our Trusted Clients</h2>
-    <div id="clientsCarousel" class="carousel slide" data-bs-ride="carousel">
-      <div class="carousel-inner d-flex justify-content-center align-items-center">
-        <div class="carousel-item active">
-          <div class="d-flex justify-content-center gap-5 flex-wrap">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/a/a9/Airtel_logo.svg" class="client-logo" alt="Airtel">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/0/0c/MTN-Logo.png" class="client-logo" alt="MTN">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Dangote_Group_Logo.png" class="client-logo" alt="Dangote">
-          </div>
+
+<!-- Custom CSS -->
+<style>
+  .team-img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: 5px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+  .team-img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+</style>
+
+
+
+
+<!-- Custom CSS -->
+<style>
+  .client-logo {
+    max-height: 120px;
+    object-fit: contain;
+    transition: transform 0.6s ease;
+    animation: slideInRight 1s ease;
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(100px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* Center carousel without arrows */
+  #clientsCarousel .carousel-inner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+</style>
+
+  <!-- ABOUT -->
+  <img src="assets/images/about.jpg" alt="Construction site" class="img-fluid rounded shadow">
+  <section id="about" class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-6">
+          <h2 class="fw-bold">About Atlas Builders</h2>
+          <p class="text-muted">We are a full-service contractor delivering projects with emphasis on safety, schedule and cost control. Our teams have decades of combined experience.</p>
+          <ul class="text-muted">
+            <li>✅ Licensed & insured</li>
+            <li>✅ Safety-first culture</li>
+            <li>✅ Transparent reporting</li>
+          </ul>
         </div>
-        <div class="carousel-item">
-          <div class="d-flex justify-content-center gap-5 flex-wrap">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/f/fd/Shell_logo.svg" class="client-logo" alt="Shell">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/d/d3/Nigerian_Breweries_logo.png" class="client-logo" alt="NB">
-            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Zenith_Bank_logo.png" class="client-logo" alt="Zenith Bank">
-          </div>
+        <div class="col-lg-6 text-center">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=d3a9b8d8b2f0d6a4c5b1" alt="Team" class="img-fluid rounded shadow-sm" loading="lazy">
         </div>
       </div>
-      <button class="carousel-control-prev" type="button" data-bs-target="#clientsCarousel" data-bs-slide="prev">
-        <span class="carousel-control-prev-icon"></span>
-      </button>
-      <button class="carousel-control-next" type="button" data-bs-target="#clientsCarousel" data-bs-slide="next">
-        <span class="carousel-control-next-icon"></span>
-      </button>
     </div>
-  </div>
-</section>
+  </section>
+
 
 <!-- CONTACT -->
 <section id="contact" class="py-5 bg-light">
@@ -354,78 +380,8 @@
   </div>
 </section>
 
-  <!-- ABOUT -->
-  <section id="about" class="py-5">
-    <div class="container">
-      <div class="row g-4 align-items-center">
-        <div class="col-lg-6">
-          <h2 class="fw-bold">About Atlas Builders</h2>
-          <p class="text-muted">We are a full-service contractor delivering projects with emphasis on safety, schedule and cost control. Our teams have decades of combined experience.</p>
-          <ul class="text-muted">
-            <li>✅ Licensed & insured</li>
-            <li>✅ Safety-first culture</li>
-            <li>✅ Transparent reporting</li>
-          </ul>
-        </div>
-        <div class="col-lg-6 text-center">
-          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=900&auto=format&fit=crop&ixlib=rb-4.0.3&s=d3a9b8d8b2f0d6a4c5b1" alt="Team" class="img-fluid rounded shadow-sm" loading="lazy">
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="py-5 bg-light">
-    <div class="container">
-      <div class="text-center mb-4">
-        <h2 class="fw-bold">Get a Free Estimate</h2>
-        <p class="text-muted">Tell us about your project and we'll get back within 1 business day.</p>
-      </div>
 
-      <div class="row g-4">
-        <div class="col-lg-6">
-          <form id="contactForm" class="bg-white p-4 rounded shadow-sm" aria-label="Contact form">
-            <div class="mb-3">
-              <label class="visually-hidden" for="name">Full name</label>
-              <input id="name" name="name" class="form-control" placeholder="Full name" required>
-            </div>
-            <div class="mb-3">
-              <label class="visually-hidden" for="email">Email</label>
-              <input id="email" type="email" name="email" class="form-control" placeholder="Email address" required>
-            </div>
-            <div class="mb-3">
-              <label class="visually-hidden" for="phone">Phone</label>
-              <input id="phone" name="phone" class="form-control" placeholder="Phone number">
-            </div>
-            <div class="mb-3">
-              <select name="projectType" class="form-select" aria-label="Project type">
-                <option value="">Project type</option>
-                <option>Residential</option>
-                <option>Commercial</option>
-                <option>Renovation</option>
-              </select>
-            </div>
-            <div class="mb-3">
-              <textarea name="message" rows="4" class="form-control" placeholder="Short project description"></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Send Request</button>
-          </form>
-        </div>
-
-        <div class="col-lg-6">
-          <div class="bg-white p-4 rounded shadow-sm">
-            <h5>Contact Details</h5>
-            <p class="text-muted mb-1">+234 800 555 0123</p>
-            <p class="text-muted mb-1">hello@atlasbuilders.com</p>
-            <p class="text-muted">12 Harbor Road, Lagos</p>
-            <hr>
-            <h6>Office Hours</h6>
-            <p class="text-muted mb-0">Mon — Fri: 8:00 — 17:00</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- FOOTER -->
   <footer class="py-4">
@@ -451,7 +407,7 @@
     <div class="row gy-4">
       <!-- About -->
       <div class="col-lg-4 col-md-6">
-        <h5 class="fw-bold">GF Construction</h5>
+        <h5 class="fw-bold">Atlass B</h5>
         <p class="small">
           Building the future with innovative and sustainable solutions.
           Trusted by businesses and individuals across the nation.
